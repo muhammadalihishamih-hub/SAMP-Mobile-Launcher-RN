@@ -277,8 +277,9 @@ dependencies {
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
     implementation "androidx.core:core-splashscreen:1.0.0"
     implementation 'com.gitee.chinasoft_ohos:MaskedEditText:1.0.2'// From node_modules
-
     implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'org.apache.commons:commons-compress:1.24.0'
+    implementation 'org.tukaani:xz:1.9'
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
     implementation 'com.github.skydoves:colorpickerpreference:2.0.4'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
@@ -346,5 +347,3 @@ def isNewArchitectureEnabled() {
     // - Set an environment variable `ORG_GRADLE_PROJECT_newArchEnabled=true`
     return project.hasProperty("newArchEnabled") && project.newArchEnabled == "true"
 }
-implementation 'org.apache.commons:commons-compress:1.24.0'
-    implementation 'org.tukaani:xz:1.9'
