@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import RNBootSplash from 'react-native-bootsplash';
 
 const { GtaSetupModule } = NativeModules;
 
@@ -38,7 +39,6 @@ export const App = () => {
   const [progress, setProgress] = useState(0);
   const [detail, setDetail] = useState('');
 
-  // Settings
   const [fps, setFps] = useState(60);
   const [fontSize, setFontSize] = useState(26);
   const [maxLines, setMaxLines] = useState(8);
@@ -59,6 +59,10 @@ export const App = () => {
   };
 
   useEffect(() => {
+    try {
+      RNBootSplash.hide({ fade: true });
+    } catch {}
+
     (async () => {
       try {
         const raw = await GtaSetupModule.loadConfig();
@@ -145,7 +149,6 @@ export const App = () => {
     <View style={s.root}>
       <StatusBar hidden />
 
-      {/* Top Cyber Header */}
       <View style={s.header}>
         <View style={s.brandRow}>
           <View style={s.brandBadge}>
@@ -165,11 +168,9 @@ export const App = () => {
         </View>
       </View>
 
-      {/* Main Content */}
       <ScrollView style={s.body} contentContainerStyle={s.bodyContent}>
         {tab === 'HOME' && (
           <View style={s.homeGrid}>
-            {/* Left: Player + Play Hero */}
             <View style={s.heroCard}>
               <Text style={s.cardLabel}>PLAYER PROFILE (RP NAME)</Text>
               <TextInput
@@ -206,7 +207,6 @@ export const App = () => {
               </Text>
             </View>
 
-            {/* Right: Quick Connect */}
             <View style={s.sideCard}>
               <Text style={s.cardLabel}>QUICK CONNECT</Text>
               <TouchableOpacity style={s.quickBtn} onPress={() => Linking.openURL(WHITELIST_URL)}>
@@ -226,7 +226,7 @@ export const App = () => {
         )}
 
         {tab === 'SERVERS' && (
-          <View style={s.serverList}>
+          <View>
             <View style={s.serverRow}>
               <View>
                 <Text style={s.serverName}>EMERALD GRAND ROLEPLAY [EGRP]</Text>
@@ -245,7 +245,7 @@ export const App = () => {
         )}
 
         {tab === 'SETTINGS' && (
-          <View style={s.settingsWrap}>
+          <View>
             <View style={s.settingRow}>
               <Text style={s.settingTitle}>FPS Limit</Text>
               <View style={s.segRow}>
@@ -315,7 +315,6 @@ export const App = () => {
         )}
       </ScrollView>
 
-      {/* Bottom Cyber Dock */}
       <View style={s.dock}>
         {(['HOME', 'SERVERS', 'SETTINGS'] as Tab[]).map(t => (
           <TouchableOpacity
@@ -342,12 +341,13 @@ const s = StyleSheet.create({
     borderBottomColor: '#123526',
     backgroundColor: '#081812',
   },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  brandRow: { flexDirection: 'row', alignItems: 'center' },
   brandBadge: {
     backgroundColor: '#00E676',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 8,
+    marginRight: 12,
   },
   brandBadgeText: { color: '#03120A', fontWeight: '900', fontSize: 13 },
   brandTitle: { color: '#FFFFFF', fontWeight: '800', fontSize: 16, letterSpacing: 1 },
@@ -361,13 +361,12 @@ const s = StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: '#1B4332',
-    gap: 8,
   },
-  dot: { width: 9, height: 9, borderRadius: 5 },
+  dot: { width: 9, height: 9, borderRadius: 5, marginRight: 8 },
   statusPillText: { color: '#D8F3DC', fontWeight: '700', fontSize: 12 },
   body: { flex: 1 },
   bodyContent: { padding: 18 },
-  homeGrid: { flexDirection: 'row', gap: 16 },
+  homeGrid: { flexDirection: 'row' },
   heroCard: {
     flex: 1.4,
     backgroundColor: '#0A1C15',
@@ -375,6 +374,7 @@ const s = StyleSheet.create({
     padding: 18,
     borderWidth: 1,
     borderColor: '#173E2D',
+    marginRight: 14,
   },
   sideCard: {
     flex: 1,
@@ -383,7 +383,6 @@ const s = StyleSheet.create({
     padding: 18,
     borderWidth: 1,
     borderColor: '#173E2D',
-    gap: 10,
   },
   cardLabel: { color: '#74C69D', fontSize: 11, fontWeight: '800', letterSpacing: 1, marginBottom: 8 },
   nameInput: {
@@ -418,6 +417,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 14,
     borderWidth: 1,
     borderColor: '#1C4735',
+    marginBottom: 9,
   },
   quickBtnText: { color: '#E8F5E9', fontWeight: '700', fontSize: 13 },
   quickBtnWarn: {
@@ -429,7 +429,6 @@ const s = StyleSheet.create({
     borderColor: '#524315',
   },
   quickBtnWarnText: { color: '#FFD54F', fontWeight: '700', fontSize: 13 },
-  serverList: { gap: 12 },
   serverRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -442,12 +441,11 @@ const s = StyleSheet.create({
   },
   serverName: { color: '#FFFFFF', fontWeight: '800', fontSize: 16 },
   serverMeta: { color: '#8BB8A2', fontSize: 12, marginTop: 4 },
-  serverRight: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  countChip: { backgroundColor: '#102A1F', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16 },
+  serverRight: { flexDirection: 'row', alignItems: 'center' },
+  countChip: { backgroundColor: '#102A1F', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, marginRight: 12 },
   countChipText: { color: '#00E676', fontWeight: '800', fontSize: 13 },
   serverPlayBtn: { backgroundColor: '#00E676', paddingHorizontal: 22, paddingVertical: 10, borderRadius: 10 },
   serverPlayText: { color: '#03150B', fontWeight: '900', fontSize: 14 },
-  settingsWrap: { gap: 10 },
   settingRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -458,9 +456,10 @@ const s = StyleSheet.create({
     paddingVertical: 12,
     borderWidth: 1,
     borderColor: '#173E2D',
+    marginBottom: 10,
   },
   settingTitle: { color: '#FFFFFF', fontWeight: '700', fontSize: 14 },
-  segRow: { flexDirection: 'row', gap: 8 },
+  segRow: { flexDirection: 'row' },
   segBtn: {
     backgroundColor: '#05100C',
     paddingHorizontal: 12,
@@ -468,6 +467,7 @@ const s = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#1E4D38',
+    marginLeft: 8,
   },
   segBtnActive: { backgroundColor: '#00E676', borderColor: '#00E676' },
   segText: { color: '#95B8A8', fontWeight: '700', fontSize: 12 },
@@ -483,13 +483,12 @@ const s = StyleSheet.create({
   dock: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: 16,
     paddingVertical: 10,
     backgroundColor: '#081812',
     borderTopWidth: 1,
     borderTopColor: '#123526',
   },
-  dockBtn: { paddingHorizontal: 22, paddingVertical: 8, borderRadius: 20, backgroundColor: '#0E241B' },
+  dockBtn: { paddingHorizontal: 22, paddingVertical: 8, borderRadius: 20, backgroundColor: '#0E241B', marginHorizontal: 8 },
   dockBtnActive: { backgroundColor: '#00E676' },
   dockText: { color: '#8BB8A2', fontWeight: '800', fontSize: 12 },
   dockTextActive: { color: '#03150B' },
